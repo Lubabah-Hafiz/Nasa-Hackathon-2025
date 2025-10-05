@@ -1,0 +1,92 @@
+[
+  {
+    "star_id": "KIC-100001",
+    "period_days": 1.52,
+    "transit_depth_ppm": 820,
+    "duration_hours": 2.1,
+    "snr": 14.2,
+    "stellar_mag": 12.8,
+    "label": 1
+  },
+  {
+    "star_id": "KIC-100002",
+    "period_days": 3.97,
+    "transit_depth_ppm": 120,
+    "duration_hours": 4.8,
+    "snr": 6.1,
+    "stellar_mag": 13.4,
+    "label": 0
+  },
+  {
+    "star_id": "KIC-100003",
+    "period_days": 0.84,
+    "transit_depth_ppm": 1450,
+    "duration_hours": 1.6,
+    "snr": 22.7,
+    "stellar_mag": 11.9,
+    "label": 1
+  },
+  {
+    "star_id": "KIC-100004",
+    "period_days": 12.64,
+    "transit_depth_ppm": 65,
+    "duration_hours": 8.2,
+    "snr": 3.4,
+    "stellar_mag": 14.1,
+    "label": 0
+  },
+  {
+    "star_id": "KIC-100005",
+    "period_days": 7.21,
+    "transit_depth_ppm": 310,
+    "duration_hours": 5.0,
+    "snr": 9.3,
+    "stellar_mag": 12.1,
+    "label": 1
+  },
+  {
+    "star_id": "KIC-100006",
+    "period_days": 2.43,
+    "transit_depth_ppm": 95,
+    "duration_hours": 2.7,
+    "snr": 5.2,
+    "stellar_mag": 13.9,
+    "label": 0
+  },
+  {
+    "star_id": "KIC-100007",
+    "period_days": 0.61,
+    "transit_depth_ppm": 2200,
+    "duration_hours": 1.3,
+    "snr": 28.4,
+    "stellar_mag": 11.6,
+    "label": 1
+  },
+  {
+    "star_id": "KIC-100008",
+    "period_days": 15.88,
+    "transit_depth_ppm": 40,
+    "duration_hours": 10.5,
+    "snr": 2.1,
+    "stellar_mag": 14.8,
+    "label": 0
+  },
+  {
+    "star_id": "KIC-100009",
+    "period_days": 4.55,
+    "transit_depth_ppm": 540,
+    "duration_hours": 3.9,
+    "snr": 12.0,
+    "stellar_mag": 12.7,
+    "label": 1
+  },
+  {
+    "star_id": "KIC-100010",
+    "period_days": 1.17,
+    "transit_depth_ppm": 180,
+    "duration_hours": 1.9,
+    "snr": 7.0,
+    "stellar_mag": 13.0,
+    "label": 0
+  }
+]

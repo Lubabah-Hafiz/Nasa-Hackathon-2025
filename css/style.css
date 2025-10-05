@@ -1,0 +1,201 @@
+/* Reset and Base Styles */
+*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+body{
+  font-family:'Orbitron','Rajdhani','Arial',sans-serif;
+  background-image:url('../assets/images/background.png');
+  background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;
+  color:#fff;overflow-x:hidden;min-height:100vh;position:relative;
+}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(135deg,#0a0a2e 0%,#16213e 25%,#1a1a3e 50%,#2d1b69 75%,#4a148c 100%);z-index:-2;opacity:.3}
+
+/* Stars */
+.stars,.shooting-stars{position:fixed;inset:0;background:transparent;z-index:0;pointer-events:none}
+.stars::before{content:'';position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20px 30px,#eee,transparent),radial-gradient(2px 2px at 40px 70px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 90px 40px,#fff,transparent),radial-gradient(1px 1px at 130px 80px,rgba(255,255,255,.6),transparent),radial-gradient(2px 2px at 160px 30px,#ddd,transparent);background-repeat:repeat;background-size:200px 100px;animation:sparkle 3s linear infinite}
+.shooting-star{position:absolute;width:2px;height:2px;background:linear-gradient(45deg,#ff6b9d,#c44569,#f8b500);border-radius:50%;box-shadow:0 0 6px #ff6b9d,0 0 12px rgba(255,107,157,.5);animation:shooting 2s linear infinite}
+.shooting-star::before{content:'';position:absolute;top:0;left:-20px;width:20px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,107,157,.8));border-radius:1px}
+@keyframes sparkle{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes shooting{0%{transform:translateX(-20px) translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(calc(100vw + 20px)) translateY(100px);opacity:0}}
+
+/* Pages */
+.page{display:none;position:fixed;inset:0;z-index:2}
+.page.active{display:flex;align-items:center;justify-content:center}
+.container{text-align:center;z-index:3;position:relative;max-width:1200px;padding:20px}
+
+/* Title & subtitle */
+.main-title{font-family:'Orbitron',sans-serif;font-size:3.3rem;font-weight:900;text-align:center;margin-bottom:1.5rem;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.8),0 0 20px rgba(135,206,250,.6),0 0 30px rgba(138,43,226,.4),0 0 40px rgba(255,255,255,.2);letter-spacing:2px;text-transform:uppercase;position:relative;display:inline-block;line-height:.92}
+.subtitle{font-family:'Rajdhani',sans-serif;font-size:1.25rem;font-weight:500;color:#fff;text-align:center;letter-spacing:1px;opacity:.95;margin-top:8px;margin-bottom:26px;display:block;margin-left:auto;margin-right:auto;width:auto}
+.secondary{opacity:.85;margin-top:0}
+
+/* Button */
+.glow-button{background:linear-gradient(135deg,#87CEEB,#9370DB,#8A2BE2);background-size:200% 200%;border:none;padding:18px 36px;font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;border-radius:25px;cursor:pointer;position:relative;overflow:hidden;transition:.3s box-shadow,.3s transform;text-transform:uppercase;letter-spacing:2px;text-shadow:0 0 10px rgba(255,255,255,.8);box-shadow:0 0 15px rgba(135,206,235,.5),0 0 30px rgba(147,112,219,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+.glow-button.small{padding:10px 18px;font-size:1rem;border-radius:16px}
+.glow-button:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(135,206,235,.8),0 0 40px rgba(147,112,219,.6),0 0 60px rgba(138,43,226,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+.glow-button:active{transform:translateY(-1px)}
+
+/* Menu */
+.menu-buttons{display:flex;flex-direction:column;gap:2rem;align-items:center}
+.menu-btn{min-width:300px}
+
+/* Video */
+.video-container{position:relative;width:100%;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.video-title{position:absolute;top:20px;z-index:4;font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.8),0 0 20px rgba(135,206,250,.6),0 0 30px rgba(138,43,226,.4);letter-spacing:2px;text-transform:uppercase}
+.fullscreen-video{width:100%;height:100%;object-fit:cover;z-index:3}
+.video-controls{position:absolute;bottom:24px;z-index:4}
+
+/* Loading / Results */
+.loading-container{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px}
+.galaxy-loader{position:relative;width:120px;height:120px;margin-bottom:1rem}
+.spinning-galaxy{width:100%;height:100%;border:3px solid transparent;border-top:3px solid #ff6b9d;border-right:3px solid #4ecdc4;border-radius:50%;animation:spin 2s linear infinite}
+.orbit-dots{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px}
+.dot{position:absolute;width:8px;height:8px;background:#ff6b9d;border-radius:50%;box-shadow:0 0 10px #ff6b9d;animation:orbit 3s linear infinite}
+.dot:nth-child(1){animation-delay:0s}.dot:nth-child(2){animation-delay:1s}.dot:nth-child(3){animation-delay:2s}
+@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes orbit{0%{transform:rotate(0) translateX(45px) rotate(0)}100%{transform:rotate(360deg) translateX(45px) rotate(-360deg)}}
+.loading-text{font-size:1.1rem;color:#4ecdc4;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
+
+.input-section{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:20px;padding:2rem;margin:2rem 0;border:1px solid rgba(255,255,255,.2)}
+.input-section h2{margin-bottom:1rem;color:#4ecdc4;font-size:1.6rem}
+.input-options{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.2rem}
+.file-input{display:none}
+.file-upload-btn{display:inline-block;padding:12px 22px;background:linear-gradient(45deg,#4ecdc4,#45b7d1);color:#fff;border-radius:18px;cursor:pointer;transition:.3s;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.file-upload-btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(78,205,196,.4)}
+.text-input{width:100%;min-height:120px;padding:12px;background:rgba(255,255,255,.1);border:2px solid rgba(78,205,196,.3);border-radius:10px;color:#fff;font-size:1rem;resize:vertical;font-family:inherit}
+.text-input::placeholder{color:rgba(255,255,255,.6)}
+.text-input:focus{outline:none;border-color:#4ecdc4;box-shadow:0 0 10px rgba(78,205,196,.3)}
+
+.results-section{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:20px;padding:2rem;margin:2rem 0;border:1px solid rgba(255,255,255,.2);display:none}
+.results-section.active{display:block}
+.results-section h2{margin-bottom:1rem;color:#ff6b9d;font-size:1.5rem}
+.results-content{background:rgba(0,0,0,.3);border-radius:10px;padding:1rem;margin-bottom:1.2rem;border:1px solid rgba(255,107,157,.3)}
+.results-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+.credits-container{position:relative;width:100%;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}
+.stars-background{position:absolute;inset:0;background:radial-gradient(2px 2px at 20px 30px,#eee,transparent),radial-gradient(2px 2px at 40px 70px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 90px 40px,#fff,transparent),radial-gradient(2px 2px at 160px 30px,#ddd,transparent);background-repeat:repeat;background-size:200px 100px;animation:sparkle 3s linear infinite;z-index:1}
+.credits-title{font-family:'Orbitron',sans-serif;font-size:3.2rem;font-weight:900;margin-bottom:2rem;color:#fff;text-shadow:0 0 15px rgba(255,255,255,.8),0 0 25px rgba(135,206,250,.6),0 0 35px rgba(138,43,226,.4),0 0 45px rgba(255,255,255,.2);letter-spacing:2px;text-transform:uppercase;z-index:2}
+.team-members{margin-bottom:2rem;z-index:2}
+.team-members h2{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:800;margin-bottom:1rem;color:#fff;letter-spacing:1px;text-transform:uppercase}
+.member{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:800;margin:.4rem 0;color:#fff;letter-spacing:1px;opacity:1}
+.project-info{z-index:2}
+.project-info p{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:400;margin:.4rem 0;color:rgba(255,255,255,.8);letter-spacing:1px}
+
+@media (max-width:768px){
+  .main-title{font-size:2.4rem;letter-spacing:1px}
+  .video-title{font-size:2rem;letter-spacing:1px}
+  .credits-title{font-size:2.6rem;letter-spacing:2px}
+  .menu-buttons{gap:1.5rem}
+  .menu-btn{min-width:250px;padding:15px 30px;font-size:1.2rem}
+  .results-buttons{flex-direction:column;align-items:center}
+}
+
+.hidden{display:none!important}
+
+/* Landing spacing + responsive scale */
+#landing-page .title-wrap{margin-bottom:28px}
+#landing-page .main-title{font-size:clamp(48px,8.6vw,110px)}
+#landing-page .hero-subtitle{font-size:clamp(18px,2.1vw,26px)}
+
+/* Center titles over video while video fills background */
+.video-overlay{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;        /* horizontal center */
+  justify-content: center;    /* vertical center */
+  z-index: 4;                 /* above the video */
+  pointer-events: none;       /* clicks pass through to controls */
+  text-align: center;
+}
+
+/* Don’t pin the video titles to the top; let overlay center them */
+.video-overlay .video-title{
+  position: static;
+  margin: 0;
+  line-height: 0.92;
+}
+
+/* Subtitle sits right under title and centers;
+   JS will set exact width to match the title edges */
+.video-overlay .hero-subtitle{
+  display: block;
+  margin-top: 10px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Optional: scale for video context (keeps your style but reads better on video) */
+#intro-video-page .video-overlay .video-title,
+#training-page   .video-overlay .video-title{
+  font-size: clamp(36px, 6.2vw, 76px);
+}
+
+#intro-video-page .video-overlay .hero-subtitle,
+#training-page   .video-overlay .hero-subtitle{
+  font-size: clamp(16px, 2.2vw, 26px);
+}
+
+/* Put the video headings (title + subtitle) at the TOP of the page */
+.video-container .video-overlay{
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* horizontally centered */
+  justify-content: flex-start;
+  gap: 8px;                  /* space between title/subtitle */
+  text-align: center;
+  z-index: 4;                /* above the video */
+  pointer-events: none;      /* clicks go to controls */
+}
+
+.video-container .video-overlay .video-title{
+  position: static !important;  /* override any absolute top rules */
+  top: auto !important;
+  margin: 0;
+  line-height: 0.92;
+}
+
+.video-container .video-overlay .hero-subtitle{
+  margin: 0;                    /* vertical gap handled by 'gap' above */
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+@media (max-width: 600px){
+  .video-container .video-overlay{ top: 10px; }
+}
+
+/* Robot overlay in the top-left (hidden on video pages) */
+.robot-overlay{
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 220px;     /* tweak size if needed */
+  height: 220px;
+  z-index: 50;      /* above page content, below menus if any */
+  pointer-events: none;  /* don’t block clicks */
+  opacity: 0.95;
+}
+@media (max-width: 768px){
+  .robot-overlay{ width: 160px; height: 160px; top: 12px; left: 12px; }
+}
+.upload-msg{
+  margin-top: .6rem;
+  text-align: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+}
+.upload-msg.ok  { color: #4ecdc4; }    /* success green/teal */
+.upload-msg.err { color: #ff6b9d; }    /* error pink */
+.hidden{ display: none !important; }   /* already in your CSS, ok to repeat */
